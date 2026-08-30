@@ -11,6 +11,7 @@ import { Reveal } from '@/components/motion/reveal'
 import { RevealText } from '@/components/motion/reveal-text'
 import { Magnetic } from '@/components/motion/magnetic'
 import { CertificationBadges } from '@/components/sections/certification-badges'
+import { PaletteStrip } from '@/components/sections/hero-visual'
 
 export default async function HomePage({
   params,
@@ -154,9 +155,18 @@ export default async function HomePage({
       </Section>
 
       {/* Contact CTA ------------------------------------------------------ */}
-      <Section className="border-t border-line">
-        <div className="container-page text-center">
-          <Eyebrow className="mx-auto w-fit">{t('ctaEyebrow')}</Eyebrow>
+      <Section className="relative overflow-hidden border-t border-line">
+        {/* Warm wash so the page closes on colour rather than on grey. */}
+        <div
+          aria-hidden
+          className="pointer-events-none absolute inset-x-0 top-0 h-[26rem] opacity-[0.16]"
+          style={{
+            background:
+              'radial-gradient(ellipse 60% 100% at 50% 0%, var(--accent) 0%, transparent 70%)',
+          }}
+        />
+        <div className="relative container-page text-center">
+          <Eyebrow className="mx-auto w-fit justify-center">{t('ctaEyebrow')}</Eyebrow>
           <RevealText as="h2" className="text-display mx-auto max-w-[14ch]">
             {t('ctaTitle')}
           </RevealText>
@@ -170,12 +180,13 @@ export default async function HomePage({
               <a
                 href={`mailto:${site.email}`}
                 data-cursor="hover"
-                className="inline-flex items-center gap-3 rounded-[var(--radius-pill)] bg-fg px-8 py-4 text-[1.0625rem] text-bg transition-opacity hover:opacity-90"
+                className="inline-flex items-center gap-3 rounded-[var(--radius-pill)] bg-accent px-8 py-4 text-[1.0625rem] font-medium text-accent-fg transition-opacity hover:opacity-90"
               >
                 {site.email}
               </a>
             </Magnetic>
           </Reveal>
+          <PaletteStrip className="mt-12 justify-center" />
         </div>
       </Section>
     </>

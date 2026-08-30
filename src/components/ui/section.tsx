@@ -26,5 +26,10 @@ export function Eyebrow({
   children: ReactNode
   className?: string
 }) {
-  return <p className={cn('label-eyebrow mb-4', className)}>{children}</p>
+  return (
+    <p className={cn('label-eyebrow mb-4 flex items-center gap-2.5', className)}>
+      <span aria-hidden className="h-px w-6 bg-accent" />
+      <span className="text-accent">{children}</span>
+    </p>
+  )
 }

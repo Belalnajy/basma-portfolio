@@ -316,6 +316,13 @@
   overflow: hidden;
   padding-block-end: 0.08em;
   margin-block-end: -0.08em;
+
+  /* Arabic descenders (ج ح خ ع غ م ي) drop much further below the baseline
+     than Latin ones, so the mask needs more room or it clips them. */
+  [dir='rtl'] & {
+    padding-block-end: 0.2em;
+    margin-block-end: -0.2em;
+  }
 }
 
 @utility surface-card {

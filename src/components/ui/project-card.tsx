@@ -45,13 +45,22 @@ export function ProjectCard({
         )}
         style={{ backgroundColor: 'var(--bg-subtle)' }}
       >
-        {/* Project accent wash on hover — the only place a project colour
-            appears outside its own case study. */}
+        {/* A faint project tint at rest, deepening on hover: the grid should
+            carry the colour of the work rather than read as grey boxes. */}
         <span
           aria-hidden
-          className="pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-500 group-hover:opacity-100"
+          className="pointer-events-none absolute inset-0 opacity-40 transition-opacity duration-500 group-hover:opacity-100"
           style={{
-            background: `linear-gradient(160deg, ${project.palette.accent}1f, transparent 62%)`,
+            background: `linear-gradient(160deg, ${project.palette.accent}26, transparent 60%)`,
+          }}
+        />
+
+        {/* Accent rule along the top edge — a small, consistent colour cue. */}
+        <span
+          aria-hidden
+          className="pointer-events-none absolute inset-x-0 top-0 z-10 h-[3px] origin-left scale-x-100 transition-opacity duration-500"
+          style={{
+            background: `linear-gradient(to right, ${project.palette.accent}, ${project.palette.accent}00)`,
           }}
         />
 
@@ -110,7 +119,7 @@ export function ProjectCard({
             >
               {tp(project.platform)}
             </span>
-            <span className="text-caption text-fg-subtle">
+            <span className="text-caption text-fg-muted">
               {project.industry[locale]}
             </span>
             {project.tier === 1 ? (

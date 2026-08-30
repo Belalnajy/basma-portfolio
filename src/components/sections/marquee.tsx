@@ -2,6 +2,7 @@
 
 import { useTranslations } from 'next-intl'
 import site from '@/content/site'
+import { projects } from '@/content'
 import type { Locale } from '@/i18n/routing'
 import { useDirection } from '@/components/motion/direction'
 import { usePrefersReducedMotion } from '@/components/motion/reduced-motion'
@@ -17,6 +18,9 @@ export function CapabilityMarquee({ locale }: { locale: Locale }) {
   useTranslations('home')
 
   const items = site.capabilities.map((c) => c[locale])
+  // Separators borrow the project accents in turn, so the strip is a thread
+  // of the palette rather than a row of identical dots.
+  const accents = projects.map((project) => project.palette.accent)
 
   const ref = useGsap(
     ({ self }) => {
@@ -62,13 +66,16 @@ export function CapabilityMarquee({ locale }: { locale: Locale }) {
       >
         {[0, 1].map((copy) => (
           <div key={copy} className="flex items-center gap-10">
-            {items.map((item) => (
+            {items.map((item, index) => (
               <span
                 key={`${copy}-${item}`}
                 className="flex items-center gap-10 text-[1.0625rem] whitespace-nowrap text-fg-muted"
               >
                 {item}
-                <span className="size-1 rounded-full bg-accent" />
+                <span
+                  className="size-1.5 rounded-full"
+                  style={{ backgroundColor: accents[index % accents.length] }}
+                />
               </span>
             ))}
           </div>

@@ -5,27 +5,23 @@ import site from '@/content/site'
 import type { Locale } from '@/i18n/routing'
 import { RevealText } from '@/components/motion/reveal-text'
 import { Reveal } from '@/components/motion/reveal'
+import { HeroVisual, PaletteStrip } from './hero-visual'
 
 export function Hero({ locale }: { locale: Locale }) {
   const t = useTranslations('home')
 
   return (
     <section className="relative flex min-h-[calc(100dvh-var(--header-h))] items-center overflow-hidden">
-      {/* Single slow gradient bloom — transform/opacity only. */}
-      <div
-        aria-hidden
-        className="pointer-events-none absolute -top-1/4 start-[-10%] size-[42rem] rounded-full opacity-[0.16] blur-[120px]"
-        style={{
-          background:
-            'radial-gradient(circle, var(--accent) 0%, transparent 68%)',
-        }}
-      />
+      <HeroVisual />
 
       <div className="container-page relative w-full py-16 md:py-24">
         <Reveal from="bottom" distance={16}>
-          <p className="label-eyebrow">
-            {site.role[locale]} · {site.location[locale]}
-          </p>
+          <div className="flex flex-wrap items-center gap-x-5 gap-y-3">
+            <p className="label-eyebrow">
+              {site.role[locale]} · {site.location[locale]}
+            </p>
+            <PaletteStrip />
+          </div>
         </Reveal>
 
         {/* The display size lives on the <h1> so `ch` resolves against it —
