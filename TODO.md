@@ -28,11 +28,12 @@ without them — each one either has a neutral placeholder or is simply omitted.
 
 - [ ] **Portrait photo** for the About page. A monogram placeholder is shown
       until one is supplied — drop the file in and update `src/content/site.ts`.
-- [ ] **Figma exports for Medicta, the Indstrz mobile app, and the Journal.**
-      These three have no reachable live site, so they still use the original
-      chat-compressed screenshots (some only ~230px wide). 2x PNG exports from
-      Figma would noticeably sharpen those three case studies. Everything else
-      is now captured from the live sites at 2x.
+- [ ] **Figma exports for Medicta, the Indstrz mobile app, NS Motors and the
+      Journal.** These have no reachable live site, so they still use the
+      original chat-compressed screenshots (some only ~230px wide). The layout
+      caps how far they are scaled, so they are presentable, but 2x exports
+      from Figma would visibly sharpen them. Everything else is now captured
+      from the live sites at 2x.
 
 ## Optional
 

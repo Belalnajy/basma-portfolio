@@ -61,23 +61,42 @@ export function ProjectCard({
           className="relative aspect-[16/10] overflow-hidden"
           style={{ backgroundColor: project.palette.bg }}
         >
-          <Image
-            src={cover.src}
-            alt=""
-            fill
-            sizes={
-              isFeature
-                ? '(max-width: 768px) 92vw, 46vw'
-                : '(max-width: 768px) 92vw, (max-width: 1280px) 46vw, 30vw'
-            }
-            priority={priority}
-            placeholder="blur"
-            blurDataURL={cover.blurDataURL}
-            // Phone captures start with the OS status bar; nudging the crop
-            // down a little keeps the battery icon out of the card.
-            style={{ objectPosition: isPhoneCover ? '50% 5%' : '50% 0%' }}
-            className="object-cover transition-transform duration-[900ms] ease-[var(--ease-brand)] group-hover:scale-[1.045]"
-          />
+          {isPhoneCover ? (
+            // A phone capture cropped to landscape has to be blown up to fill
+            // the width, which is where the softness showed. Standing it up as
+            // a device instead means the image is scaled *down*, so it stays
+            // sharp and reads as a deliberate mobile project.
+            <div className="absolute inset-0 flex items-end justify-center px-6 pt-7">
+              <div className="relative w-[38%] max-w-[190px] overflow-hidden rounded-t-[1.4rem] border border-b-0 border-black/25 shadow-[0_18px_40px_-16px_rgb(0_0_0/0.55)] transition-transform duration-[900ms] ease-[var(--ease-brand)] group-hover:-translate-y-1.5">
+                <Image
+                  src={cover.src}
+                  alt=""
+                  width={cover.width}
+                  height={cover.height}
+                  sizes="(max-width: 768px) 40vw, 200px"
+                  priority={priority}
+                  placeholder="blur"
+                  blurDataURL={cover.blurDataURL}
+                  className="h-auto w-full"
+                />
+              </div>
+            </div>
+          ) : (
+            <Image
+              src={cover.src}
+              alt=""
+              fill
+              sizes={
+                isFeature
+                  ? '(max-width: 768px) 92vw, 46vw'
+                  : '(max-width: 768px) 92vw, (max-width: 1280px) 46vw, 30vw'
+              }
+              priority={priority}
+              placeholder="blur"
+              blurDataURL={cover.blurDataURL}
+              className="object-cover object-top transition-transform duration-[900ms] ease-[var(--ease-brand)] group-hover:scale-[1.045]"
+            />
+          )}
         </div>
 
         <div className="relative flex flex-col gap-3 p-5 md:p-6">

@@ -293,7 +293,9 @@
 /* Small uppercase label — only tracked in Latin, never in Arabic. */
 @utility label-eyebrow {
   font-size: 0.75rem;
-  line-height: 1;
+  /* Eyebrows wrap on narrow screens; a line-height of 1 collapses the two
+     lines into each other. */
+  line-height: 1.45;
   font-weight: 500;
   color: var(--fg-subtle);
 
