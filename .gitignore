@@ -46,4 +46,3 @@ next-env.d.ts
 /src/content/generated
 /test-results
 /playwright-report
-/content/live

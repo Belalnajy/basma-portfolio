@@ -11,6 +11,7 @@
 import { mkdir, rm } from 'node:fs/promises'
 import path from 'node:path'
 import { chromium } from '@playwright/test'
+import sharp from 'sharp'
 
 const OUT = path.join(process.cwd(), 'content', 'live')
 
@@ -86,6 +87,25 @@ const SITES = [
     ],
   },
 ]
+
+/**
+ * Publish caps. A 2x full-page grab can be 2880x20000 — far more pixels than
+ * any layout uses, and ~13MB of PNG per screen in a committed directory.
+ */
+const MAX_VIEWPORT = 2400
+const MAX_LONG = 1600
+
+/** Writes a capture as a capped, progressive JPEG. */
+async function writeCapture(outPath, buffer, isPhone) {
+  const image = sharp(buffer)
+  const meta = await image.metadata()
+  const isLong = !isPhone && meta.width / meta.height < 1.15
+  const cap = isLong ? MAX_LONG : MAX_VIEWPORT
+  await image
+    .resize({ width: Math.min(meta.width, cap), withoutEnlargement: true })
+    .jpeg({ quality: 92, progressive: true, mozjpeg: true })
+    .toFile(outPath)
+}
 
 /** Dismiss consent banners and hide floating chat widgets before capturing. */
 async function tidy(page) {
@@ -195,10 +215,14 @@ async function main() {
           await page.waitForTimeout(2500)
           await tidy(page)
           await settle(page)
-          await page.screenshot({
-            path: path.join(OUT, site.slug, `${shot.name}.png`),
+          const buffer = await page.screenshot({
             fullPage: shot.mode === 'full',
           })
+          await writeCapture(
+            path.join(OUT, site.slug, `${shot.name}.jpg`),
+            buffer,
+            isPhone,
+          )
         }, 90000)
         console.log(`  ok   ${site.slug}/${shot.name}  <- ${url}`)
         ok += 1
