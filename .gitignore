@@ -48,3 +48,10 @@ next-env.d.ts
 /playwright-report
 /test-results
 /playwright-report
+
+# Personal source documents — used to write the site's copy, never published.
+# The repository is public and the CV carries a phone number that appears on
+# no page of the site.
+Basma-ELWazzan-CV.pdf
+content/raw/docs/*CV*.pdf
+content/raw/docs/*cv*.pdf

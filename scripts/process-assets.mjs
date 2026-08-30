@@ -211,6 +211,11 @@ async function processDocs() {
   const files = await readdir(srcDir)
 
   for (const file of files) {
+    // The CV is a source document for writing the site's copy, not something
+    // the site publishes: it carries a personal phone number that appears
+    // nowhere on any page.
+    if (/cv|resume/i.test(file)) continue
+
     if (file.endsWith('.pdf')) {
       await writeFile(
         path.join(publicDocs, file),
