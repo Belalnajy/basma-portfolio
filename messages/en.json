@@ -1,0 +1,141 @@
+{
+  "meta": {
+    "siteTitle": "Basma El-Wazzan — UI/UX Designer",
+    "titleTemplate": "%s — Basma El-Wazzan",
+    "description": "UI/UX designer working on bilingual web and mobile products across the MENA region. Design systems, user flows, and interfaces built to read as naturally in Arabic as in English."
+  },
+  "nav": {
+    "home": "Home",
+    "work": "Work",
+    "about": "About",
+    "contact": "Contact",
+    "menu": "Menu",
+    "openMenu": "Open menu",
+    "closeMenu": "Close menu",
+    "skipToContent": "Skip to content",
+    "toggleTheme": "Switch theme",
+    "switchLanguage": "Switch to Arabic",
+    "currentPage": "Current page"
+  },
+  "home": {
+    "heroLine1": "Interfaces people",
+    "heroLine2": "actually understand.",
+    "heroLead": "UI/UX designer for web and mobile products — most of them bilingual, built to read as naturally in Arabic as they do in English.",
+    "scrollHint": "Scroll",
+    "selectedWorkEyebrow": "Selected work",
+    "selectedWorkTitle": "Four projects worth the detail",
+    "selectedWorkLead": "A cross-platform marketplace, a bilingual learning platform, a booking app, and an Arabic corporate site.",
+    "moreWorkEyebrow": "More projects",
+    "moreWorkTitle": "Also in the portfolio",
+    "viewAllWork": "View all projects",
+    "aboutEyebrow": "About",
+    "aboutTitle": "Design that starts with the problem",
+    "aboutCta": "More about me",
+    "ctaEyebrow": "Contact",
+    "ctaTitle": "Let's work together",
+    "ctaLead": "Available for product design work — web, mobile, or both.",
+    "emailMe": "Email me"
+  },
+  "work": {
+    "eyebrow": "Work",
+    "title": "Selected projects",
+    "lead": "Nine products across retail, education, healthcare, automotive and industry — designed for web, mobile, or both.",
+    "filterLabel": "Filter by platform",
+    "empty": "No projects match this filter.",
+    "count": "{count, plural, =1 {# project} other {# projects}}"
+  },
+  "platform": {
+    "all": "All",
+    "web": "Web",
+    "mobile": "Mobile",
+    "web-mobile": "Web + Mobile"
+  },
+  "project": {
+    "backToWork": "All projects",
+    "viewProject": "View",
+    "client": "Client",
+    "industry": "Industry",
+    "platform": "Platform",
+    "market": "Market",
+    "role": "Role",
+    "year": "Year",
+    "tools": "Tools",
+    "languages": "Product languages",
+    "liveSite": "Visit live site",
+    "overview": "Overview",
+    "challenge": "The challenge",
+    "process": "Process",
+    "solution": "The outcome",
+    "screens": "Screens",
+    "highlights": "Highlights",
+    "results": "Results",
+    "nextProject": "Next project",
+    "caseStudy": "Case study",
+    "showcase": "Showcase",
+    "stepOf": "Step {current} of {total}"
+  },
+  "about": {
+    "eyebrow": "About",
+    "title": "Basma El-Wazzan",
+    "approachEyebrow": "How I work",
+    "approachTitle": "Four steps, in this order",
+    "certificationsEyebrow": "Certifications",
+    "certificationsTitle": "Trained and certified",
+    "verify": "Verify",
+    "viewCertificate": "View certificate",
+    "toolsEyebrow": "Tools",
+    "toolsTitle": "What I design with",
+    "ctaTitle": "Have a product that needs designing?",
+    "ctaAction": "Get in touch"
+  },
+  "contact": {
+    "eyebrow": "Contact",
+    "title": "Let's talk",
+    "lead": "Tell me about the product, the platform it ships on, and roughly when you need it. I reply within a couple of days.",
+    "directTitle": "Direct",
+    "email": "Email",
+    "location": "Location",
+    "elsewhere": "Elsewhere",
+    "formTitle": "Send a message",
+    "name": "Your name",
+    "namePlaceholder": "Full name",
+    "emailLabel": "Email",
+    "emailPlaceholder": "name@company.com",
+    "projectType": "Project type",
+    "projectTypePlaceholder": "Choose one",
+    "types": {
+      "web": "Web platform",
+      "mobile": "Mobile app",
+      "both": "Web and mobile",
+      "designSystem": "Design system",
+      "other": "Something else"
+    },
+    "message": "Message",
+    "messagePlaceholder": "What are you building?",
+    "send": "Send message",
+    "sending": "Sending…",
+    "successTitle": "Message sent",
+    "successBody": "Thanks — I'll get back to you soon.",
+    "errorTitle": "That didn't send",
+    "errorBody": "Something went wrong. You can email me directly instead.",
+    "sendAnother": "Send another",
+    "required": "Required",
+    "invalidEmail": "Enter a valid email address",
+    "tooShort": "Please add a little more detail"
+  },
+  "notFound": {
+    "title": "Page not found",
+    "lead": "That page doesn't exist — it may have moved or never been here.",
+    "action": "Back to home"
+  },
+  "error": {
+    "title": "Something went wrong",
+    "lead": "An unexpected error occurred while loading this page.",
+    "action": "Try again"
+  },
+  "footer": {
+    "rights": "All rights reserved.",
+    "builtWith": "Designed by Basma El-Wazzan.",
+    "backToTop": "Back to top"
+  }
+}
