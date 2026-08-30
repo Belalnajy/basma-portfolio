@@ -46,11 +46,15 @@ export function CapabilityMarquee({ locale }: { locale: Locale }) {
   )
 
   return (
-    <div
-      ref={ref}
-      className="relative overflow-hidden border-y border-line py-6"
-      aria-label={items.join(', ')}
-    >
+    <div ref={ref} className="relative overflow-hidden border-y border-line py-6">
+      {/* The marquee is decorative motion; the capabilities themselves are
+          real content, so they are exposed as a plain list to assistive tech
+          rather than labelling a div (which carries no role to label). */}
+      <ul className="sr-only">
+        {items.map((item) => (
+          <li key={item}>{item}</li>
+        ))}
+      </ul>
       <div
         data-marquee-track
         className="flex w-max items-center gap-10 will-change-transform"

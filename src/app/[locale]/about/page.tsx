@@ -87,7 +87,7 @@ export default async function AboutPage({
               <div className="surface-card grid aspect-[4/5] place-items-center overflow-hidden">
                 <span
                   aria-hidden
-                  className="text-display text-fg-subtle opacity-30"
+                  className="text-display text-fg-subtle opacity-70"
                   style={{ fontFamily: 'var(--font-display)' }}
                 >
                   BW
@@ -305,15 +305,18 @@ export default async function AboutPage({
             <Eyebrow>{t('languagesEyebrow')}</Eyebrow>
             <dl className="mt-8 flex flex-col gap-4">
               {site.languages.map((language) => (
-                <Reveal key={language.name.en} from="bottom" distance={14}>
-                  <div className="flex items-baseline justify-between gap-4 border-b border-line pb-3">
-                    <dt className="text-[1.0625rem]">
-                      {language.name[typedLocale]}
-                    </dt>
-                    <dd className="text-[0.9375rem] text-fg-muted">
-                      {language.level[typedLocale]}
-                    </dd>
-                  </div>
+                <Reveal
+                  key={language.name.en}
+                  from="bottom"
+                  distance={14}
+                  className="flex items-baseline justify-between gap-4 border-b border-line pb-3"
+                >
+                  <dt className="text-[1.0625rem]">
+                    {language.name[typedLocale]}
+                  </dt>
+                  <dd className="text-[0.9375rem] text-fg-muted">
+                    {language.level[typedLocale]}
+                  </dd>
                 </Reveal>
               ))}
             </dl>

@@ -1,31 +1,37 @@
 'use client'
 
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useRef, useState, useSyncExternalStore } from 'react'
 import { gsap } from 'gsap'
 import { usePrefersReducedMotion } from './reduced-motion'
 
 const SESSION_KEY = 'bw:preloaded'
+
+/** Whether the intro has already run in this browser session. */
+function hasPlayed() {
+  try {
+    return sessionStorage.getItem(SESSION_KEY) === '1'
+  } catch {
+    // Private mode or blocked storage — treat as played and skip the intro.
+    return true
+  }
+}
+
+// The value never changes during a render pass, so there is nothing to
+// subscribe to; the server snapshot reports "played" so no markup is emitted.
+const noopSubscribe = () => () => {}
 
 /**
  * First-visit-only intro. Runs once per browser session, is skipped entirely
  * under reduced motion, and never blocks interaction for longer than ~1.2s.
  */
 export function Preloader() {
-  const [active, setActive] = useState(false)
   const rootRef = useRef<HTMLDivElement>(null)
   const countRef = useRef<HTMLSpanElement>(null)
   const reduced = usePrefersReducedMotion()
+  const played = useSyncExternalStore(noopSubscribe, hasPlayed, () => true)
 
-  useEffect(() => {
-    if (reduced) return
-    let seen = true
-    try {
-      seen = sessionStorage.getItem(SESSION_KEY) === '1'
-    } catch {
-      // Private mode or blocked storage — treat as seen and skip the intro.
-    }
-    if (!seen) setActive(true)
-  }, [reduced])
+  const [finished, setFinished] = useState(false)
+  const active = !reduced && !played && !finished
 
   useEffect(() => {
     if (!active) return
@@ -41,7 +47,7 @@ export function Preloader() {
           // Nothing to do — the intro simply runs again next time.
         }
         document.body.style.overflow = ''
-        setActive(false)
+        setFinished(true)
       },
     })
 

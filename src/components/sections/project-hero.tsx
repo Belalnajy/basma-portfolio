@@ -4,16 +4,27 @@ import { useTranslations } from 'next-intl'
 import type { Project } from '@/content/schema'
 import type { Locale } from '@/i18n/routing'
 import { Link } from '@/i18n/navigation'
+import { meetsAA, readableOn } from '@/lib/utils'
 import { DeviceFrame } from '@/components/ui/device-frame'
 import { RevealText } from '@/components/motion/reveal-text'
 import { Reveal } from '@/components/motion/reveal'
 import { gsap, useGsap } from '@/components/motion/use-gsap'
 import { usePrefersReducedMotion } from '@/components/motion/reduced-motion'
 
-function MetaItem({ label, value }: { label: string; value: string }) {
+function MetaItem({
+  label,
+  value,
+  labelColor,
+}: {
+  label: string
+  value: string
+  labelColor: string
+}) {
   return (
     <div className="flex flex-col gap-1">
-      <dt className="label-eyebrow">{label}</dt>
+      <dt className="label-eyebrow" style={{ color: labelColor }}>
+        {label}
+      </dt>
       <dd className="text-[0.9375rem]">{value}</dd>
     </div>
   )
@@ -54,6 +65,21 @@ export function ProjectHero({
     },
     [reduced],
   )
+
+  // 80% of the palette foreground clears 4.5:1 on every project background
+  // (5.3:1 on the lightest, Smart & Fast). The accent does not — it drops to
+  // 2.8:1 there — so muted text on the band is derived from fg, never accent.
+  const mutedOnBand = `${project.palette.fg}cc`
+
+  // The live-site button paints the accent, so its label has to be chosen
+  // against the accent rather than assumed.
+  const ctaText = readableOn(project.palette.accent, [
+    project.palette.bg,
+    project.palette.fg,
+    '#ffffff',
+    '#0b0b0c',
+  ])
+  const ctaUsesAccent = meetsAA(ctaText, project.palette.accent)
 
   const heroImage = project.hero ?? project.cover
   const heroAlt =
@@ -99,7 +125,8 @@ export function ProjectHero({
         <Link
           href="/work"
           data-cursor="hover"
-          className="inline-flex items-center gap-2 text-[0.9375rem] opacity-70 transition-opacity hover:opacity-100"
+          className="inline-flex items-center gap-2 text-[0.9375rem] transition-opacity hover:opacity-100"
+          style={{ color: mutedOnBand }}
         >
           <svg
             viewBox="0 0 16 16"
@@ -116,10 +143,7 @@ export function ProjectHero({
           {t('backToWork')}
         </Link>
 
-        <p
-          className="label-eyebrow mt-10"
-          style={{ color: project.palette.accent }}
-        >
+        <p className="label-eyebrow mt-10" style={{ color: mutedOnBand }}>
           {project.tier === 1 ? t('caseStudy') : t('showcase')}
         </p>
 
@@ -130,7 +154,7 @@ export function ProjectHero({
         <Reveal from="bottom" distance={18} delay={0.15}>
           <p
             className="mt-6 max-w-[54ch] text-body-lg"
-            style={{ color: project.palette.fg, opacity: 0.72 }}
+            style={{ color: mutedOnBand }}
           >
             {project.tagline[locale]}
           </p>
@@ -144,10 +168,14 @@ export function ProjectHero({
               rel="noopener noreferrer"
               data-cursor="hover"
               className="mt-8 inline-flex items-center gap-2 rounded-[var(--radius-pill)] px-6 py-3 text-[0.9375rem] font-medium"
-              style={{
-                backgroundColor: project.palette.accent,
-                color: project.palette.bg,
-              }}
+              style={
+                ctaUsesAccent
+                  ? { backgroundColor: project.palette.accent, color: ctaText }
+                  : // Fall back to the palette's own fg/bg pair, which is
+                    // readable by construction, when the accent cannot carry
+                    // label text at AA.
+                    { backgroundColor: project.palette.fg, color: project.palette.bg }
+              }
             >
               {t('liveSite')}
             </a>
@@ -169,7 +197,12 @@ export function ProjectHero({
           style={{ borderColor: `${project.palette.fg}22` }}
         >
           {meta.map((item) => (
-            <MetaItem key={item.label} label={item.label} value={item.value} />
+            <MetaItem
+              key={item.label}
+              label={item.label}
+              value={item.value}
+              labelColor={mutedOnBand}
+            />
           ))}
         </dl>
       </div>

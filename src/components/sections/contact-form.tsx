@@ -26,8 +26,9 @@ function FieldError({ message }: { message?: string }) {
   )
 }
 
+// A border tint alone is not a sufficient focus indicator; keep a real ring.
 const fieldClass =
-  'w-full rounded-xl border border-line bg-bg-elevated px-4 py-3 text-[0.9375rem] text-fg outline-none transition-colors placeholder:text-fg-subtle focus:border-accent'
+  'w-full rounded-xl border border-line bg-bg-elevated px-4 py-3 text-[0.9375rem] text-fg transition-colors placeholder:text-fg-subtle focus:border-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent'
 
 export function ContactForm() {
   const t = useTranslations('contact')

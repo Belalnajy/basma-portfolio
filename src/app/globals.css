@@ -13,15 +13,16 @@
   --bg-subtle: #efeee9;
   --bg-elevated: #ffffff;
   --fg: #0b0b0c;
-  --fg-muted: #56565c;
-  --fg-subtle: #85858c;
+  --fg-muted: #56565c; /* 6.27:1 on --bg-subtle */
+  --fg-subtle: #65656d; /* 4.97:1 on --bg-subtle */
   --line: rgb(11 11 12 / 0.1);
   --line-strong: rgb(11 11 12 / 0.2);
 
-  /* Brand accent */
-  --accent: #b8801f;
+  /* Brand accent. Dark enough to pass AA as text on the light surfaces
+     (4.95:1 on --bg-subtle) and to carry white text on itself (5.75:1). */
+  --accent: #8a5d0f;
   --accent-fg: #ffffff;
-  --accent-soft: rgb(184 128 31 / 0.12);
+  --accent-soft: rgb(138 93 15 / 0.12);
 
   /* Active project accent — overridden per case study at runtime */
   --project-accent: var(--accent);
@@ -55,8 +56,8 @@
   --bg-subtle: #131315;
   --bg-elevated: #17171a;
   --fg: #f6f5f2;
-  --fg-muted: #a1a1a8;
-  --fg-subtle: #74747c;
+  --fg-muted: #a1a1a8; /* 7.23:1 on --bg-subtle */
+  --fg-subtle: #909099; /* 5.65:1 on --bg-elevated */
   --line: rgb(246 245 242 / 0.12);
   --line-strong: rgb(246 245 242 / 0.24);
 
@@ -149,13 +150,11 @@
     font-size: 1.05rem;
   }
 
+  /* Plain headings that do not carry a text-* utility. */
   [dir='rtl'] h1,
   [dir='rtl'] h2,
   [dir='rtl'] h3,
-  [dir='rtl'] .text-display,
-  [dir='rtl'] .text-h1,
-  [dir='rtl'] .text-h2,
-  [dir='rtl'] .text-h3 {
+  [dir='rtl'] h4 {
     letter-spacing: 0;
     line-height: 1.24;
   }
@@ -223,6 +222,14 @@
   line-height: 0.94;
   letter-spacing: -0.03em;
   font-weight: 600;
+
+  /* Arabic is cursive: negative tracking breaks the joins between letters,
+     and it needs more leading at the same size. Declared inside the utility
+     so it wins — a rule in @layer base would be overridden by this one. */
+  [dir='rtl'] & {
+    letter-spacing: 0;
+    line-height: 1.24;
+  }
 }
 
 @utility text-h1 {
@@ -231,6 +238,14 @@
   line-height: 1.02;
   letter-spacing: -0.025em;
   font-weight: 600;
+
+  /* Arabic is cursive: negative tracking breaks the joins between letters,
+     and it needs more leading at the same size. Declared inside the utility
+     so it wins — a rule in @layer base would be overridden by this one. */
+  [dir='rtl'] & {
+    letter-spacing: 0;
+    line-height: 1.24;
+  }
 }
 
 @utility text-h2 {
@@ -239,6 +254,14 @@
   line-height: 1.08;
   letter-spacing: -0.02em;
   font-weight: 600;
+
+  /* Arabic is cursive: negative tracking breaks the joins between letters,
+     and it needs more leading at the same size. Declared inside the utility
+     so it wins — a rule in @layer base would be overridden by this one. */
+  [dir='rtl'] & {
+    letter-spacing: 0;
+    line-height: 1.24;
+  }
 }
 
 @utility text-h3 {
@@ -247,6 +270,14 @@
   line-height: 1.2;
   letter-spacing: -0.015em;
   font-weight: 600;
+
+  /* Arabic is cursive: negative tracking breaks the joins between letters,
+     and it needs more leading at the same size. Declared inside the utility
+     so it wins — a rule in @layer base would be overridden by this one. */
+  [dir='rtl'] & {
+    letter-spacing: 0;
+    line-height: 1.24;
+  }
 }
 
 @utility text-body-lg {

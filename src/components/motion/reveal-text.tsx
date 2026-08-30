@@ -2,7 +2,6 @@
 
 import { useRef, type ElementType, type ReactNode } from 'react'
 import SplitType from 'split-type'
-import { cn } from '@/lib/utils'
 import { EASE, gsap, useGsap } from './use-gsap'
 import { usePrefersReducedMotion } from './reduced-motion'
 

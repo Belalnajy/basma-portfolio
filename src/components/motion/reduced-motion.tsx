@@ -1,26 +1,27 @@
 'use client'
 
-import { useEffect, useState } from 'react'
+import { useSyncExternalStore } from 'react'
 
 const QUERY = '(prefers-reduced-motion: reduce)'
+
+function subscribe(onChange: () => void) {
+  const media = window.matchMedia(QUERY)
+  media.addEventListener('change', onChange)
+  return () => media.removeEventListener('change', onChange)
+}
+
+function getSnapshot() {
+  return window.matchMedia(QUERY).matches
+}
 
 /**
  * Single gate for every non-essential animation.
  *
- * Starts as `true` so the very first paint is the calm one: if a visitor has
- * reduced motion on, they never catch a frame of the full animation.
+ * The server snapshot is `true` so the very first paint is the calm one: a
+ * visitor with reduced motion enabled never catches a frame of the full
+ * animation. `useSyncExternalStore` is the right primitive here — matchMedia
+ * is an external store, not derived state.
  */
 export function usePrefersReducedMotion() {
-  const [reduced, setReduced] = useState(true)
-
-  useEffect(() => {
-    const media = window.matchMedia(QUERY)
-    setReduced(media.matches)
-
-    const onChange = (event: MediaQueryListEvent) => setReduced(event.matches)
-    media.addEventListener('change', onChange)
-    return () => media.removeEventListener('change', onChange)
-  }, [])
-
-  return reduced
+  return useSyncExternalStore(subscribe, getSnapshot, () => true)
 }

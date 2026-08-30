@@ -1,6 +1,6 @@
 'use client'
 
-import { useEffect, useRef, useState } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
 import { AnimatePresence, motion } from 'motion/react'
 import { useTranslations } from 'next-intl'
 import { Link, usePathname } from '@/i18n/navigation'
@@ -24,7 +24,14 @@ export function Header() {
 
   const [hidden, setHidden] = useState(false)
   const [scrolled, setScrolled] = useState(false)
-  const [open, setOpen] = useState(false)
+  // The menu is open only while the route it was opened on is still current,
+  // so navigation closes it as a consequence rather than via an effect.
+  const [openedOn, setOpenedOn] = useState<string | null>(null)
+  const open = openedOn === pathname
+  const setOpen = useCallback(
+    (next: boolean) => setOpenedOn(next ? pathname : null),
+    [pathname],
+  )
   const lastY = useRef(0)
 
   // Hide on scroll down, reveal on scroll up.
@@ -43,9 +50,6 @@ export function Header() {
     return () => window.removeEventListener('scroll', onScroll)
   }, [])
 
-  // Close the overlay on navigation.
-  useEffect(() => setOpen(false), [pathname])
-
   // Lock the page and allow Escape while the overlay is open.
   useEffect(() => {
     if (!open) return
@@ -59,7 +63,7 @@ export function Header() {
       document.body.style.overflow = previous
       window.removeEventListener('keydown', onKey)
     }
-  }, [open])
+  }, [open, setOpen])
 
   const isActive = (href: string) =>
     pathname === href || pathname.startsWith(`${href}/`)
@@ -125,7 +129,7 @@ export function Header() {
               <ThemeToggle />
               <button
                 type="button"
-                onClick={() => setOpen((value) => !value)}
+                onClick={() => setOpen(!open)}
                 aria-expanded={open}
                 aria-controls="mobile-menu"
                 aria-label={open ? t('closeMenu') : t('openMenu')}

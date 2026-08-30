@@ -1,7 +1,6 @@
 'use client'
 
 import type { ReactNode } from 'react'
-import { cn } from '@/lib/utils'
 import { EASE, gsap, useGsap } from './use-gsap'
 import { usePrefersReducedMotion } from './reduced-motion'
 import { useDirection } from './direction'

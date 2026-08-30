@@ -1,10 +1,20 @@
 'use client'
 
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useRef, useState, useSyncExternalStore } from 'react'
 import { gsap } from 'gsap'
 import { usePrefersReducedMotion } from './reduced-motion'
 
 const FINE_POINTER = '(hover: hover) and (pointer: fine)'
+
+function subscribePointer(onChange: () => void) {
+  const media = window.matchMedia(FINE_POINTER)
+  media.addEventListener('change', onChange)
+  return () => media.removeEventListener('change', onChange)
+}
+
+function hasFinePointer() {
+  return window.matchMedia(FINE_POINTER).matches
+}
 
 /**
  * Custom cursor for fine-pointer devices.
@@ -17,17 +27,19 @@ const FINE_POINTER = '(hover: hover) and (pointer: fine)'
  */
 export function Cursor() {
   const dotRef = useRef<HTMLDivElement>(null)
-  const [enabled, setEnabled] = useState(false)
+  // Pointer capability is an external store, not derived state; the server
+  // snapshot is `false` so no cursor markup is emitted for touch devices.
+  const finePointer = useSyncExternalStore(
+    subscribePointer,
+    hasFinePointer,
+    () => false,
+  )
   const [label, setLabel] = useState('')
   const [mode, setMode] = useState<'default' | 'hover' | 'view' | 'hide'>(
     'default',
   )
   const reduced = usePrefersReducedMotion()
-
-  useEffect(() => {
-    if (reduced) return
-    setEnabled(window.matchMedia(FINE_POINTER).matches)
-  }, [reduced])
+  const enabled = finePointer && !reduced
 
   useEffect(() => {
     if (!enabled) return

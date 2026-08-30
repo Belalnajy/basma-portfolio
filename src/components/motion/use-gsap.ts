@@ -32,7 +32,6 @@ export function useGsap(
 
     const ctx = gsap.context(() => setup({ self, gsap, ScrollTrigger }), self)
     return () => ctx.revert()
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, deps)
 
   return ref as RefObject<never>
