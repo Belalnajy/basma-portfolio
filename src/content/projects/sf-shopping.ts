@@ -16,21 +16,22 @@ export default defineProject({
   platform: 'web',
   market: { en: 'Makkah, Saudi Arabia', ar: 'مكة المكرّمة، السعودية' },
   productLanguages: ['ar'],
-  year: null,
+  year: 2025,
   role: {
     en: 'UI/UX Designer — corporate website',
     ar: 'تصميم واجهات وتجربة مستخدم — الموقع المؤسسي',
   },
   tools: ['Figma'],
-  liveUrl: null,
+  liveUrl: 'https://smart-fast.com/',
   tier: 1,
   featured: true,
   order: 4,
   palette: { bg: '#FFFFFF', accent: '#4CAF50', fg: '#2E4A5A' },
-  cover: 'sf-shopping/merchants',
+  cover: 'sf-shopping/home',
+  hero: 'sf-shopping/home',
   screens: [
     {
-      image: 'sf-shopping/home',
+      image: 'sf-shopping/home-full',
       alt: {
         en: 'S&F home page in Arabic: hero, company overview, feature cards, journey steps, FAQ and partner section.',
         ar: 'الصفحة الرئيسية لـ S&F: الواجهة، ونبذة عن الشركة، وكروت المميزات، وخطوات الرحلة، والأسئلة الشائعة، والشركاء.',
@@ -38,6 +39,18 @@ export default defineProject({
       caption: {
         en: 'The home page runs right to left throughout: the app mockup sits on the reading-exit side, and the primary action lands where the eye finishes each line.',
         ar: 'الصفحة الرئيسية شغالة من اليمين للشمال بالكامل: صورة التطبيق في جهة نهاية القراءة، والإجراء الأساسي في المكان اللي العين بتخلّص عنده كل سطر.',
+      },
+      feature: true,
+    },
+    {
+      image: 'sf-shopping/store',
+      alt: {
+        en: 'Merchants page: hero, benefit cards, a growth statistics row, supported store types and a full feature list.',
+        ar: 'صفحة التجّار: الواجهة، وكروت الفوائد، وصف إحصاءات النمو، وأنواع المتاجر المدعومة، وقائمة المميزات كاملة.',
+      },
+      caption: {
+        en: 'The merchant page is the sales pitch. Benefits come first as scannable cards, numbers second as proof, and the exhaustive feature list last — for the merchant who is already convinced and now comparing.',
+        ar: 'صفحة التجّار هي عرض البيع. الفوائد الأول في كروت سريعة القراءة، وبعدين الأرقام كدليل، وقائمة المميزات الكاملة في الآخر — للتاجر اللي اقتنع وبقى بيقارن.',
       },
       feature: true,
     },
@@ -53,16 +66,15 @@ export default defineProject({
       },
     },
     {
-      image: 'sf-shopping/merchants',
+      image: 'sf-shopping/invest',
       alt: {
-        en: 'Merchants page: hero, six benefit cards, a growth statistics row, supported store types and a full feature list.',
-        ar: 'صفحة التجّار: الواجهة، وستة كروت فوائد، وصف إحصاءات النمو، وأنواع المتاجر المدعومة، وقائمة المميزات كاملة.',
+        en: 'Investor enquiry form with grouped fields for contact details and investment range.',
+        ar: 'نموذج استفسار المستثمرين بحقول مجمّعة لبيانات التواصل وحجم الاستثمار.',
       },
       caption: {
-        en: 'The merchant page is the sales pitch. Benefits come first as six scannable cards, numbers second as proof, and the exhaustive feature list last — for the merchant who is already convinced and now comparing.',
-        ar: 'صفحة التجّار هي عرض البيع. الفوائد الأول في ستة كروت سريعة القراءة، وبعدين الأرقام كدليل، وقائمة المميزات الكاملة في الآخر — للتاجر اللي اقتنع وبقى بيقارن.',
+        en: 'The investor form asks for the range as preset bands rather than a free number — faster to answer, and easier to route.',
+        ar: 'نموذج المستثمر بيطلب حجم الاستثمار كنطاقات جاهزة بدل رقم مفتوح — أسرع في الرد وأسهل في التوجيه.',
       },
-      feature: true,
     },
   ],
   overview: {

@@ -16,21 +16,22 @@ export default defineProject({
   platform: 'web',
   market: { en: 'Arabic speakers worldwide', ar: 'الناطقون بالعربية حول العالم' },
   productLanguages: ['ar', 'en'],
-  year: null,
+  year: 2026,
   role: {
-    en: 'UI/UX Designer — bilingual web platform',
-    ar: 'تصميم واجهات وتجربة مستخدم — منصّة ويب ثنائية اللغة',
+    en: 'UI Designer — website redesign',
+    ar: 'مصمّمة واجهات — إعادة تصميم الموقع',
   },
   tools: ['Figma'],
-  liveUrl: null,
+  liveUrl: 'https://bilqalaminstitute.net/',
   tier: 1,
   featured: true,
   order: 2,
   palette: { bg: '#0F3D3E', accent: '#C9A24D', fg: '#FBF7EE' },
-  cover: 'bilqalam/login-ar',
+  cover: 'bilqalam/home',
+  hero: 'bilqalam/home',
   screens: [
     {
-      image: 'bilqalam/home',
+      image: 'bilqalam/home-full',
       alt: {
         en: 'Bilqalam home page: hero with a video, learner statistics, path finder, featured courses, testimonials and FAQ.',
         ar: 'الصفحة الرئيسية لمعهد بالقلم: واجهة بفيديو، وإحصاءات، ومحدّد المسار، والكورسات المميزة، وآراء الطلاب، والأسئلة الشائعة.',
@@ -42,27 +43,16 @@ export default defineProject({
       feature: true,
     },
     {
-      image: 'bilqalam/courses',
-      alt: {
-        en: 'Course catalogue with search, track filter chips and twelve course cards showing level, rating and programme badge.',
-        ar: 'كتالوج الدورات مع بحث وشرائح فلترة للمسارات واثنتي عشرة دورة تعرض المستوى والتقييم والبرنامج.',
-      },
-      caption: {
-        en: 'Twelve courses across four tracks. The filter chips carry Arabic labels that vary a lot in length, so the row wraps rather than truncates — a small decision that keeps every track equally findable.',
-        ar: 'اثنا عشر كورس على أربع مسارات. شرائح الفلترة بأسماء عربية أطوالها مختلفة جدًا، فالصف بيلفّ بدل ما يقصّ — قرار صغير بيخلّي كل مسار قابل للوصول بالتساوي.',
-      },
-      feature: true,
-    },
-    {
       image: 'bilqalam/login-ar',
       alt: {
-        en: 'Arabic sign-in screen: form on the right, illustrated Quran panel with welcome message on the left.',
+        en: 'Arabic sign-in screen: form on the right, illustrated Quran panel with a welcome message on the left.',
         ar: 'شاشة تسجيل الدخول بالعربية: النموذج على اليمين، ولوحة مصوّرة برسالة ترحيب على الشمال.',
       },
       caption: {
-        en: 'Arabic layout: the form starts on the right, the eye enters from the right, and the language switch sits in the top-left corner — the far corner from the reading start.',
-        ar: 'التخطيط العربي: النموذج بيبدأ من اليمين، والعين بتدخل من اليمين، ومبدّل اللغة في الركن العلوي الشمال — أبعد ركن عن نقطة بداية القراءة.',
+        en: 'Arabic layout: the form starts on the right, the eye enters from the right, and the language switch sits in the opposite corner from the reading start.',
+        ar: 'التخطيط العربي: النموذج بيبدأ من اليمين، والعين بتدخل من اليمين، ومبدّل اللغة في الركن المقابل لنقطة بداية القراءة.',
       },
+      feature: true,
     },
     {
       image: 'bilqalam/login-en',
@@ -73,6 +63,41 @@ export default defineProject({
       caption: {
         en: 'The same screen in English. Every element mirrors, including the corner the language switch lives in — so each reader meets it in the same place relative to how they read.',
         ar: 'نفس الشاشة بالإنجليزية. كل عنصر بينعكس، حتى الركن اللي فيه مبدّل اللغة — فكل قارئ بيلاقيه في نفس المكان بالنسبة لطريقة قراءته.',
+      },
+      feature: true,
+    },
+    {
+      image: 'bilqalam/courses',
+      alt: {
+        en: 'Course catalogue with search, track filter chips and course cards showing level, rating and programme badge.',
+        ar: 'كتالوج الدورات مع بحث وشرائح فلترة للمسارات وكروت دورات تعرض المستوى والتقييم والبرنامج.',
+      },
+      caption: {
+        en: 'The filter chips carry Arabic labels that vary a lot in length, so the row wraps rather than truncates — a small decision that keeps every track equally findable.',
+        ar: 'شرائح الفلترة بأسماء عربية أطوالها مختلفة جدًا، فالصف بيلفّ بدل ما يقصّ — قرار صغير بيخلّي كل مسار قابل للوصول بالتساوي.',
+      },
+      feature: true,
+    },
+    {
+      image: 'bilqalam/about',
+      alt: {
+        en: 'About page: institute identity, values and teaching approach.',
+        ar: 'صفحة من نحن: تعريف المعهد وقيمه ومنهجه في التدريس.',
+      },
+      caption: {
+        en: 'Long-form Arabic sits on a calm ground with generous leading — the part most bilingual sites get wrong.',
+        ar: 'النص العربي الطويل قاعد على أرضية هادية بتباعد أسطر مريح — وده الجزء اللي أغلب المواقع ثنائية اللغة بتغلط فيه.',
+      },
+    },
+    {
+      image: 'bilqalam/phone-home',
+      alt: {
+        en: 'The Bilqalam home page on a phone, with the navigation collapsed to a menu button.',
+        ar: 'الصفحة الرئيسية لمعهد بالقلم على الموبايل، والتنقّل متجمّع في زر قائمة.',
+      },
+      caption: {
+        en: 'The same hierarchy at 390px: the promise, the language switch and the sign-in stay reachable without a scroll.',
+        ar: 'نفس الترتيب عند عرض ٣٩٠ بكسل: الرسالة ومبدّل اللغة وتسجيل الدخول كلهم في المتناول من غير تمرير.',
       },
     },
   ],

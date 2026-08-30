@@ -37,10 +37,7 @@ export function RevealText({
 
   const ref = useGsap(
     ({ self }) => {
-      if (reduced) {
-        gsap.set(self, { opacity: 1 })
-        return
-      }
+      if (reduced) return
 
       const split = new SplitType(self as HTMLElement, {
         types: 'lines',
@@ -57,7 +54,6 @@ export function RevealText({
         mask.appendChild(line)
       })
 
-      gsap.set(self, { opacity: 1 })
       gsap.fromTo(
         split.lines,
         { yPercent: 115 },
@@ -69,7 +65,7 @@ export function RevealText({
           delay,
           scrollTrigger: immediate
             ? undefined
-            : { trigger: self, start: 'top 85%', once: true },
+            : { trigger: self, start: 'top 92%', once: true },
         },
       )
 
@@ -78,8 +74,11 @@ export function RevealText({
     [reduced, delay, immediate, stagger],
   )
 
+  // No `opacity-0` in the server HTML: the hidden state is applied in a
+  // layout effect (before paint) only when the animation is actually going to
+  // run. Without JS the heading is plain, visible text.
   return (
-    <Tag ref={ref} className={cn('opacity-0', className)}>
+    <Tag ref={ref} className={className}>
       {children}
     </Tag>
   )

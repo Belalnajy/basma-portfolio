@@ -10,7 +10,8 @@
     "format": "prettier --write .",
     "typecheck": "tsc --noEmit",
     "assets": "node scripts/process-assets.mjs",
-    "test": "playwright test"
+    "test": "playwright test",
+    "capture": "node scripts/capture-live.mjs"
   },
   "dependencies": {
     "@hookform/resolvers": "^5.9.1",

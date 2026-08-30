@@ -25,15 +25,16 @@ export default defineProject({
     ar: 'تصميم واجهات وتجربة مستخدم — الموقع المؤسسي',
   },
   tools: ['Figma'],
-  liveUrl: null,
+  liveUrl: 'https://www.kmbc-kw.com/',
   tier: 2,
   featured: false,
   order: 9,
   palette: { bg: '#0B1A2E', accent: '#FF8A65', fg: '#FFFFFF' },
   cover: 'kmbc/home',
+  hero: 'kmbc/home',
   screens: [
     {
-      image: 'kmbc/home',
+      image: 'kmbc/home-full',
       alt: {
         en: 'KMBC home page: construction-site hero, four pillars, a vertical tabbed core-services section, portfolio mosaic and contact band.',
         ar: 'الصفحة الرئيسية: واجهة بصورة موقع إنشاءات، وأربع ركائز، وقسم خدمات بتبويبات رأسية، وشبكة أعمال، وشريط تواصل.',
@@ -43,6 +44,17 @@ export default defineProject({
         ar: 'خمس خطوط خدمة في قائمة تبويبات رأسية، فالزائر بيقرا اللي يخصّ مشروعه بس بدل ما يعدّي على أربعة مش محتاجهم.',
       },
       feature: true,
+    },
+    {
+      image: 'kmbc/phone-home',
+      alt: {
+        en: 'The KMBC home page on a phone, with the service tabs stacked and the call action docked.',
+        ar: 'الصفحة الرئيسية لـ KMBC على الموبايل، وتبويبات الخدمات مترصّة وزر الاتصال ثابت.',
+      },
+      caption: {
+        en: 'On a phone the vertical tabs stack, but the call and WhatsApp actions stay docked — a site visit is still one tap away.',
+        ar: 'على الموبايل التبويبات بتترصّ، لكن زرار الاتصال والواتساب فاضلين ثابتين — زيارة الموقع لسه على بُعد ضغطة.',
+      },
     },
   ],
   overview: {

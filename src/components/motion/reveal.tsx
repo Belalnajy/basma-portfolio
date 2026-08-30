@@ -35,16 +35,17 @@ export function Reveal({
         stagger === false ? [self] : Array.from(self.children as HTMLCollection)
       if (!targets.length) return
 
-      if (reduced) {
-        gsap.set(targets, { opacity: 1, x: 0, y: 0 })
-        return
-      }
+      if (reduced) return
 
       const offset =
         from === 'bottom'
           ? { y: distance }
           : { x: (from === 'start' ? -distance : distance) * sign }
 
+      // `fromTo` renders its start state immediately, so the hidden state is
+      // applied client-side in a layout effect rather than baked into the
+      // HTML. Without JS — or if GSAP fails to load — the content is simply
+      // visible, which is the correct fallback for real content.
       gsap.fromTo(
         targets,
         { opacity: 0, ...offset },
@@ -56,7 +57,7 @@ export function Reveal({
           ease: EASE,
           delay,
           stagger: stagger === false ? 0 : stagger,
-          scrollTrigger: { trigger: self, start: 'top 88%', once: true },
+          scrollTrigger: { trigger: self, start: 'top 92%', once: true },
         },
       )
     },
@@ -64,7 +65,7 @@ export function Reveal({
   )
 
   return (
-    <div ref={ref} className={cn(stagger === false && 'opacity-0', className)}>
+    <div ref={ref} className={className}>
       {children}
     </div>
   )

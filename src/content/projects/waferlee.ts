@@ -16,21 +16,22 @@ export default defineProject({
   platform: 'web',
   market: { en: 'Middle East', ar: 'الشرق الأوسط' },
   productLanguages: ['en'],
-  year: null,
+  year: 2025,
   role: {
-    en: 'UI/UX Designer — web platform',
-    ar: 'تصميم واجهات وتجربة مستخدم — منصّة ويب',
+    en: 'UI/UX Designer — web platform and admin dashboard',
+    ar: 'تصميم واجهات وتجربة مستخدم — منصّة الويب ولوحة التحكّم',
   },
   tools: ['Figma'],
-  liveUrl: null,
+  liveUrl: 'https://waferlee.ae/',
   tier: 2,
   featured: false,
   order: 6,
   palette: { bg: '#2B2B2B', accent: '#6FC1B0', fg: '#FFFFFF' },
-  cover: 'waferlee/all-deals',
+  cover: 'waferlee/home',
+  hero: 'waferlee/home',
   screens: [
     {
-      image: 'waferlee/home',
+      image: 'waferlee/home-full',
       alt: {
         en: 'Waferlee home: top-deals ticker, welcome banner, search with filters, sort tabs, deal grid and popular coupons.',
         ar: 'الصفحة الرئيسية: شريط أفضل العروض، وبانر ترحيب، وبحث بفلاتر، وتبويبات ترتيب، وشبكة عروض، وكوبونات شائعة.',
@@ -42,7 +43,7 @@ export default defineProject({
       feature: true,
     },
     {
-      image: 'waferlee/all-deals',
+      image: 'waferlee/deals',
       alt: {
         en: 'All deals page: search, filter button, sort control, deal cards with discount badges and heat counters, plus a hot-offers sidebar.',
         ar: 'صفحة كل العروض: بحث، وزر فلترة، وأداة ترتيب، وكروت عروض بشارات خصم وعدّادات رواج، وشريط جانبي للعروض الساخنة.',
@@ -54,7 +55,7 @@ export default defineProject({
       feature: true,
     },
     {
-      image: 'waferlee/login',
+      image: 'waferlee/signin',
       alt: {
         en: 'Login screen with tabbed log-in and register, over an animated starfield background.',
         ar: 'شاشة الدخول بتبويبين للدخول والتسجيل، فوق خلفية نجوم متحرّكة.',

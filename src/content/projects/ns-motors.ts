@@ -22,7 +22,7 @@ export default defineProject({
     ar: 'تصميم واجهات وتجربة مستخدم — منصّة ويب',
   },
   tools: ['Figma'],
-  liveUrl: null,
+  liveUrl: 'https://motorksa.org/',
   tier: 2,
   featured: false,
   order: 5,

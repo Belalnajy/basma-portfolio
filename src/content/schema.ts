@@ -60,6 +60,8 @@ export const projectSchema = z.object({
   palette: z.object({ bg: hex, accent: hex, fg: hex }),
 
   cover: imageKey,
+  /** Wide visual for the case-study hero. Falls back to `cover`. */
+  hero: imageKey.nullable().default(null),
   screens: z.array(screen).min(1),
 
   overview: localized,
@@ -73,6 +75,28 @@ export const projectSchema = z.object({
 
 export type ProjectInput = z.input<typeof projectSchema>
 export type Project = z.output<typeof projectSchema>
+
+export const experienceSchema = z.object({
+  id: z.string(),
+  role: localized,
+  organisation: localized,
+  period: localized,
+  location: localized,
+  points: z.array(localized).min(1),
+})
+export type Experience = z.infer<typeof experienceSchema>
+
+export const educationSchema = z.object({
+  degree: localized,
+  institution: localized,
+  period: localized,
+  detail: localized.nullable(),
+})
+
+export const skillGroupSchema = z.object({
+  title: localized,
+  items: z.array(localized).min(1),
+})
 
 export const certificationSchema = z.object({
   id: z.string(),
@@ -106,6 +130,10 @@ export const siteSchema = z.object({
   }),
   capabilities: z.array(localized),
   tools: z.array(z.string()),
+  skillGroups: z.array(skillGroupSchema),
+  experience: z.array(experienceSchema),
+  education: z.array(educationSchema),
+  languages: z.array(z.object({ name: localized, level: localized })),
   certifications: z.array(certificationSchema),
   approach: z.array(processStep),
 })

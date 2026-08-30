@@ -196,28 +196,128 @@ export default async function AboutPage({
         </div>
       </Section>
 
-      {/* Tools ------------------------------------------------------------- */}
+      {/* Experience -------------------------------------------------------- */}
       <Section className="border-t border-line">
         <div className="container-page">
-          <Eyebrow>{t('toolsEyebrow')}</Eyebrow>
+          <Eyebrow>{t('experienceEyebrow')}</Eyebrow>
           <RevealText as="h2" className="text-h2">
-            {t('toolsTitle')}
+            {t('experienceTitle')}
           </RevealText>
-          <Reveal
-            from="bottom"
-            distance={16}
-            stagger={0.04}
-            className="mt-10 flex flex-wrap gap-3"
-          >
-            {site.tools.map((tool) => (
-              <span
-                key={tool}
-                className="rounded-[var(--radius-pill)] border border-line px-4 py-2 text-[0.9375rem] text-fg-muted"
-              >
-                {tool}
-              </span>
+
+          <ol className="mt-12">
+            {site.experience.map((job) => (
+              <li key={job.id} className="border-t border-line">
+                <Reveal from="bottom" distance={20}>
+                  <div className="grid gap-3 py-8 md:grid-cols-12 md:gap-8 md:py-10">
+                    <div className="md:col-span-3">
+                      <p className="text-[0.9375rem] text-fg-subtle tabular-nums">
+                        {job.period[typedLocale]}
+                      </p>
+                      <p className="text-caption text-fg-subtle">
+                        {job.location[typedLocale]}
+                      </p>
+                    </div>
+                    <div className="md:col-span-4">
+                      <h3 className="text-h3">{job.role[typedLocale]}</h3>
+                      <p className="mt-1 text-[0.9375rem] text-accent">
+                        {job.organisation[typedLocale]}
+                      </p>
+                    </div>
+                    <ul className="flex flex-col gap-2 md:col-span-5">
+                      {job.points.map((point) => (
+                        <li
+                          key={point.en}
+                          className="text-fg-muted"
+                        >
+                          {point[typedLocale]}
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                </Reveal>
+              </li>
             ))}
-          </Reveal>
+          </ol>
+        </div>
+      </Section>
+
+      {/* Skills ------------------------------------------------------------ */}
+      <Section className="border-t border-line">
+        <div className="container-page">
+          <Eyebrow>{t('skillsEyebrow')}</Eyebrow>
+          <RevealText as="h2" className="text-h2">
+            {t('skillsTitle')}
+          </RevealText>
+
+          <div className="mt-12 grid gap-10 md:grid-cols-3">
+            {site.skillGroups.map((group, index) => (
+              <Reveal key={group.title.en} from="bottom" distance={20} delay={index * 0.06}>
+                <h3 className="label-eyebrow mb-4">{group.title[typedLocale]}</h3>
+                <ul className="flex flex-wrap gap-2">
+                  {group.items.map((item) => (
+                    <li
+                      key={item.en}
+                      className="rounded-[var(--radius-pill)] border border-line px-3.5 py-1.5 text-[0.875rem] text-fg-muted"
+                    >
+                      {item[typedLocale]}
+                    </li>
+                  ))}
+                </ul>
+              </Reveal>
+            ))}
+          </div>
+        </div>
+      </Section>
+
+      {/* Education + languages --------------------------------------------- */}
+      <Section className="border-t border-line">
+        <div className="container-page grid gap-12 md:grid-cols-12 md:gap-16">
+          <div className="md:col-span-7">
+            <Eyebrow>{t('educationEyebrow')}</Eyebrow>
+            <RevealText as="h2" className="text-h2">
+              {t('educationTitle')}
+            </RevealText>
+            <ul className="mt-10 flex flex-col gap-6">
+              {site.education.map((item) => (
+                <li key={item.degree.en}>
+                  <Reveal from="bottom" distance={18}>
+                    <p className="text-[0.9375rem] text-fg-subtle tabular-nums">
+                      {item.period[typedLocale]}
+                    </p>
+                    <h3 className="mt-1 text-h3 text-balance">
+                      {item.degree[typedLocale]}
+                    </h3>
+                    <p className="mt-1 text-accent">
+                      {item.institution[typedLocale]}
+                    </p>
+                    {item.detail ? (
+                      <p className="mt-1 text-fg-muted">
+                        {item.detail[typedLocale]}
+                      </p>
+                    ) : null}
+                  </Reveal>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <div className="md:col-span-4 md:col-start-9">
+            <Eyebrow>{t('languagesEyebrow')}</Eyebrow>
+            <dl className="mt-8 flex flex-col gap-4">
+              {site.languages.map((language) => (
+                <Reveal key={language.name.en} from="bottom" distance={14}>
+                  <div className="flex items-baseline justify-between gap-4 border-b border-line pb-3">
+                    <dt className="text-[1.0625rem]">
+                      {language.name[typedLocale]}
+                    </dt>
+                    <dd className="text-[0.9375rem] text-fg-muted">
+                      {language.level[typedLocale]}
+                    </dd>
+                  </div>
+                </Reveal>
+              ))}
+            </dl>
+          </div>
         </div>
       </Section>
 

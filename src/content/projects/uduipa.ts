@@ -19,21 +19,22 @@ export default defineProject({
   platform: 'web',
   market: { en: 'Africa · Arab world', ar: 'أفريقيا · العالم العربي' },
   productLanguages: ['ar'],
-  year: null,
+  year: 2025,
   role: {
     en: 'UI/UX Designer — web portal',
     ar: 'تصميم واجهات وتجربة مستخدم — بوّابة إلكترونية',
   },
   tools: ['Figma'],
-  liveUrl: null,
+  liveUrl: 'https://uduipa.com/',
   tier: 2,
   featured: false,
   order: 8,
   palette: { bg: '#111111', accent: '#D4AF37', fg: '#FFFFFF' },
-  cover: 'uduipa/about',
+  cover: 'uduipa/home',
+  hero: 'uduipa/home',
   screens: [
     {
-      image: 'uduipa/home',
+      image: 'uduipa/home-full',
       alt: {
         en: 'UDUIPA home page: hero, vision and mission blocks, membership statistics, member university carousel, individual members and news.',
         ar: 'الصفحة الرئيسية: الواجهة، والرؤية والرسالة، وإحصاءات العضوية، وشريط الجامعات الأعضاء، والأعضاء الأفراد، والأخبار.',
@@ -45,16 +46,38 @@ export default defineProject({
       feature: true,
     },
     {
-      image: 'uduipa/about',
+      image: 'uduipa/universities',
       alt: {
-        en: 'About page: identity statement, vision and mission with photographs, membership statistics and five union objectives connected by a dotted path.',
-        ar: 'صفحة عن الاتحاد: التعريف، والرؤية والرسالة بصور، وإحصاءات العضوية، وخمسة أهداف موصولة بمسار منقّط.',
+        en: 'Member universities directory over a lit map of Africa, with filters by country and university type.',
+        ar: 'دليل الجامعات الأعضاء فوق خريطة مضيئة لأفريقيا، مع فلاتر حسب الدولة ونوع الجامعة.',
       },
       caption: {
-        en: 'The five objectives are linked along a dotted path so they read as one programme rather than five separate claims.',
-        ar: 'الأهداف الخمسة موصولة على مسار منقّط عشان تتقري كبرنامج واحد مش خمس دعاوى منفصلة.',
+        en: 'The map is doing real work here: a union that spans a continent has to look like it does before anyone reads a number.',
+        ar: 'الخريطة بتشتغل هنا فعلًا: اتحاد ممتد على قارة كاملة لازم يبان كده قبل ما حد يقرا رقم.',
       },
       feature: true,
+    },
+    {
+      image: 'uduipa/about',
+      alt: {
+        en: 'About page: identity statement, vision and mission with photographs, membership statistics and union objectives.',
+        ar: 'صفحة عن الاتحاد: التعريف، والرؤية والرسالة بصور، وإحصاءات العضوية، وأهداف الاتحاد.',
+      },
+      caption: {
+        en: 'The objectives are linked along a path so they read as one programme rather than separate claims.',
+        ar: 'الأهداف موصولة على مسار واحد عشان تتقري كبرنامج مش دعاوى منفصلة.',
+      },
+    },
+    {
+      image: 'uduipa/verify',
+      alt: {
+        en: 'Membership verification screen: enter a membership number or scan a QR code to confirm a certificate.',
+        ar: 'شاشة التحقّق من العضوية: إدخال رقم العضوية أو مسح رمز QR لتأكيد الشهادة.',
+      },
+      caption: {
+        en: 'Verification is the most frequent reason to visit, so it sits in the primary navigation and needs exactly one field.',
+        ar: 'التحقّق هو أكتر سبب متكرّر للزيارة، فمكانه في التنقّل الأساسي ومحتاج حقل واحد بالظبط.',
+      },
     },
     {
       image: 'uduipa/contact',

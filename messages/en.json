@@ -72,7 +72,9 @@
     "nextProject": "Next project",
     "caseStudy": "Case study",
     "showcase": "Showcase",
-    "stepOf": "Step {current} of {total}"
+    "stepOf": "Step {current} of {total}",
+    "expand": "Expand",
+    "closeViewer": "Close viewer"
   },
   "about": {
     "eyebrow": "About",
@@ -86,7 +88,15 @@
     "toolsEyebrow": "Tools",
     "toolsTitle": "What I design with",
     "ctaTitle": "Have a product that needs designing?",
-    "ctaAction": "Get in touch"
+    "ctaAction": "Get in touch",
+    "experienceEyebrow": "Experience",
+    "experienceTitle": "Where I have worked",
+    "educationEyebrow": "Education",
+    "educationTitle": "Background",
+    "skillsEyebrow": "Skills",
+    "skillsTitle": "What I bring",
+    "languagesEyebrow": "Languages",
+    "downloadCv": "Download CV"
   },
   "contact": {
     "eyebrow": "Contact",

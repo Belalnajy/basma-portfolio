@@ -16,27 +16,28 @@ export default defineProject({
   platform: 'web-mobile',
   market: { en: 'Egypt · Global', ar: 'مصر · أسواق عالمية' },
   productLanguages: ['en'],
-  year: null,
+  year: 2026,
   role: {
     en: 'UI/UX Designer — web platform and mobile app',
     ar: 'تصميم واجهات وتجربة مستخدم — منصّة الويب وتطبيق الموبايل',
   },
   tools: ['Figma', 'FigJam'],
-  liveUrl: null,
+  liveUrl: 'https://indstrz.com/en',
   tier: 1,
   featured: true,
   order: 1,
   palette: { bg: '#0A0A0A', accent: '#F5A623', fg: '#FFFFFF' },
-  cover: 'indstrz/app-product',
+  cover: 'indstrz/web-home',
+  hero: 'indstrz/web-home',
   screens: [
     {
-      image: 'indstrz/web-home',
+      image: 'indstrz/web-home-full',
       alt: {
-        en: 'Indstrz web home page: hero, three-step buying process, feature grid and manufacturer network.',
-        ar: 'الصفحة الرئيسية لمنصّة Indstrz: الواجهة الرئيسية، وخطوات الشراء الثلاث، وشبكة المصانع.',
+        en: 'Indstrz web home page: hero, three-step buying process, feature grid, industrial intelligence engine and manufacturer network.',
+        ar: 'الصفحة الرئيسية لمنصّة Indstrz: الواجهة، وخطوات الشراء الثلاث، وشبكة المصانع.',
       },
       caption: {
-        en: 'The web home page sets the promise in one line and answers the first buyer question immediately: how do I get from here to a quote?',
+        en: 'The home page sets the promise in one line and answers the first buyer question immediately: how do I get from here to a quote?',
         ar: 'الصفحة الرئيسية بتوضّح الفكرة في سطر واحد، وبتردّ فورًا على أول سؤال بيسأله المشتري: أوصل من هنا لعرض سعر إزاي؟',
       },
       feature: true,
@@ -44,12 +45,24 @@ export default defineProject({
     {
       image: 'indstrz/web-vendors',
       alt: {
-        en: 'Vendor directory with search, verification filters and 126 vendor result cards.',
-        ar: 'دليل الموردين مع بحث وفلاتر توثيق و١٢٦ نتيجة مورّد.',
+        en: 'Vendor directory with search, verification filters and vendor result cards showing location, category and verified status.',
+        ar: 'دليل الموردين مع بحث وفلاتر توثيق وكروت نتائج بتعرض الموقع والتصنيف وحالة التوثيق.',
       },
       caption: {
         en: 'The vendor directory is the heaviest screen in the product. Verification state, location and category all had to be readable at a glance, so each card leads with the trust signal.',
         ar: 'دليل الموردين هو أثقل شاشة في المنتج. حالة التوثيق والموقع والتصنيف لازم تتقري بنظرة واحدة، فكل كارت بيبدأ بإشارة الثقة.',
+      },
+      feature: true,
+    },
+    {
+      image: 'indstrz/web-products',
+      alt: {
+        en: 'Product catalogue with search, industry filter chips and product cards.',
+        ar: 'كتالوج المنتجات مع بحث وشرائح فلترة حسب الصناعة وكروت منتجات.',
+      },
+      caption: {
+        en: 'Catalogue filtering is grouped by industry rather than a flat list, so a buyer narrows by the language their own sector uses.',
+        ar: 'فلترة الكتالوج متجمّعة حسب الصناعة بدل قائمة مسطّحة، فالمشتري بيضيّق البحث بالمصطلحات اللي قطاعه بيستخدمها.',
       },
     },
     {
@@ -59,10 +72,9 @@ export default defineProject({
         ar: 'الصفحة الرئيسية لتطبيق Indstrz: البحث، واختصارات التصنيفات، والمنتجات المميزة.',
       },
       caption: {
-        en: 'The app opens on the same promise as the web home, rebuilt for thumb reach: search first, categories as a scrollable rail, then featured products.',
-        ar: 'التطبيق بيفتح على نفس الرسالة بتاعة الويب، لكن معاد بناؤها لمدى الإبهام: البحث الأول، والتصنيفات كشريط أفقي، وبعدين المنتجات المميزة.',
+        en: 'The app opens on the same promise as the web home, rebuilt for thumb reach.',
+        ar: 'التطبيق بيفتح على نفس رسالة الويب، لكن معاد بناؤها لمدى الإبهام.',
       },
-      feature: true,
     },
     {
       image: 'indstrz/app-categories',
@@ -71,19 +83,19 @@ export default defineProject({
         ar: 'شاشة التصنيفات وبتعرض سبع صناعات على شكل أيقونات دائرية.',
       },
       caption: {
-        en: 'Seven industries, one icon language. Circular tiles keep the label — often two words long — readable without truncation.',
-        ar: 'سبع صناعات بلغة أيقونات واحدة. الشكل الدائري بيخلّي الاسم — وأغلبه كلمتين — يتقري من غير قص.',
+        en: 'Seven industries, one icon language.',
+        ar: 'سبع صناعات بلغة أيقونات واحدة.',
       },
     },
     {
       image: 'indstrz/app-product',
       alt: {
-        en: 'Product detail for washable rugs: gallery, stock state, tabbed specifications, price per unit and two calls to action.',
+        en: 'Product detail: gallery, stock state, tabbed specifications, price per unit and two calls to action.',
         ar: 'صفحة تفاصيل منتج: معرض صور، وحالة التوفّر، وتبويبات المواصفات، والسعر، وزرّي إجراء.',
       },
       caption: {
-        en: 'Product detail carries three audiences at once: the spec reader, the price checker and the buyer ready to act. Tabs hold the depth; the price and the two actions stay pinned in view.',
-        ar: 'صفحة المنتج بتخدم ثلاث فئات في نفس الوقت: اللي بيقرا المواصفات، واللي بيقارن السعر، واللي جاهز يشتري. التبويبات بتشيل التفاصيل، والسعر والزرّين فاضلين ظاهرين.',
+        en: 'Tabs hold the depth; the price and the two actions stay pinned in view.',
+        ar: 'التبويبات بتشيل التفاصيل، والسعر والزرّين فاضلين ظاهرين.',
       },
     },
     {
@@ -107,17 +119,6 @@ export default defineProject({
       caption: {
         en: 'Editorial content earns buyer trust before the first enquiry, so it gets a real feature slot and category filters rather than a footer link.',
         ar: 'المحتوى التحريري بيكسب ثقة المشتري قبل أول استفسار، فأخد مساحة حقيقية وفلاتر تصنيف بدل رابط في الفوتر.',
-      },
-    },
-    {
-      image: 'indstrz/app-blog',
-      alt: {
-        en: 'Mobile blog list with category chips and article cards.',
-        ar: 'قائمة المقالات في التطبيق مع شرائح تصنيف وكروت مقالات.',
-      },
-      caption: {
-        en: 'The same content model on mobile — filter chips scroll, cards stack, nothing is dropped from the web version.',
-        ar: 'نفس نموذج المحتوى على الموبايل — شرائح الفلترة بتتحرّك أفقيًا، والكروت بتترصّ، ومفيش حاجة اتشالت من نسخة الويب.',
       },
     },
   ],

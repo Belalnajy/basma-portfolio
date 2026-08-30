@@ -72,7 +72,9 @@
     "nextProject": "المشروع التالي",
     "caseStudy": "دراسة حالة",
     "showcase": "عرض مشروع",
-    "stepOf": "خطوة {current} من {total}"
+    "stepOf": "خطوة {current} من {total}",
+    "expand": "تكبير",
+    "closeViewer": "إغلاق العارض"
   },
   "about": {
     "eyebrow": "عنّي",
@@ -86,7 +88,15 @@
     "toolsEyebrow": "الأدوات",
     "toolsTitle": "بصمّم بإيه",
     "ctaTitle": "عندك منتج محتاج تصميم؟",
-    "ctaAction": "تواصل معايا"
+    "ctaAction": "تواصل معايا",
+    "experienceEyebrow": "الخبرات",
+    "experienceTitle": "اشتغلت فين",
+    "educationEyebrow": "التعليم",
+    "educationTitle": "الخلفية الدراسية",
+    "skillsEyebrow": "المهارات",
+    "skillsTitle": "بقدّم إيه",
+    "languagesEyebrow": "اللغات",
+    "downloadCv": "تحميل السيرة الذاتية"
   },
   "contact": {
     "eyebrow": "تواصل",

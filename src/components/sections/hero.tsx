@@ -28,13 +28,16 @@ export function Hero({ locale }: { locale: Locale }) {
           </p>
         </Reveal>
 
-        <h1 className="mt-6 max-w-[18ch]">
-          <RevealText as="span" className="text-display block" immediate delay={0.1}>
+        {/* The display size lives on the <h1> so `ch` resolves against it —
+            on an unsized element it would resolve against the 16px body size
+            and clamp the heading to a ~150px column. */}
+        <h1 className="text-display mt-6 max-w-[15ch]">
+          <RevealText as="span" className="block" immediate delay={0.1}>
             {t('heroLine1')}
           </RevealText>
           <RevealText
             as="span"
-            className="text-display block text-fg-muted"
+            className="block text-fg-muted"
             immediate
             delay={0.22}
           >

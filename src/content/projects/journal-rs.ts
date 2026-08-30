@@ -19,10 +19,10 @@ export default defineProject({
   platform: 'web',
   market: { en: 'Arab & African academia', ar: 'الأوساط الأكاديمية العربية والأفريقية' },
   productLanguages: ['ar'],
-  year: null,
+  year: 2025,
   role: {
-    en: 'UI/UX Designer — web platform',
-    ar: 'تصميم واجهات وتجربة مستخدم — منصّة ويب',
+    en: 'UI/UX Designer — academic publishing system',
+    ar: 'تصميم واجهات وتجربة مستخدم — نظام نشر أكاديمي',
   },
   tools: ['Figma'],
   liveUrl: null,

@@ -28,6 +28,7 @@ export function ProjectCard({
   const tp = useTranslations('platform')
   const cover = images[project.cover]
   const isFeature = variant === 'feature'
+  const isPhoneCover = cover.frame.startsWith('mobile')
 
   return (
     <Link
@@ -54,11 +55,10 @@ export function ProjectCard({
           }}
         />
 
+        {/* 16:10 matches the viewport captures exactly, so a web cover is
+            shown whole rather than cropped in from both sides. */}
         <div
-          className={cn(
-            'relative overflow-hidden',
-            isFeature ? 'aspect-[4/3]' : 'aspect-[4/3]',
-          )}
+          className="relative aspect-[16/10] overflow-hidden"
           style={{ backgroundColor: project.palette.bg }}
         >
           <Image
@@ -73,7 +73,10 @@ export function ProjectCard({
             priority={priority}
             placeholder="blur"
             blurDataURL={cover.blurDataURL}
-            className="object-cover object-top transition-transform duration-[900ms] ease-[var(--ease-brand)] group-hover:scale-[1.045]"
+            // Phone captures start with the OS status bar; nudging the crop
+            // down a little keeps the battery icon out of the card.
+            style={{ objectPosition: isPhoneCover ? '50% 5%' : '50% 0%' }}
+            className="object-cover transition-transform duration-[900ms] ease-[var(--ease-brand)] group-hover:scale-[1.045]"
           />
         </div>
 

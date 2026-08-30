@@ -21,6 +21,7 @@ import sharp from 'sharp'
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
 const rawDir = path.join(root, 'content', 'raw')
+const liveDir = path.join(root, 'content', 'live')
 const publicProjects = path.join(root, 'public', 'projects')
 const publicDocs = path.join(root, 'public', 'docs')
 const generatedDir = path.join(root, 'src', 'content', 'generated')
@@ -53,6 +54,29 @@ const rename = {
 
 const IMAGE_RE = /\.(jpe?g|png|webp)$/i
 
+/**
+ * Raw folders replaced by high-resolution captures from the live site.
+ * The originals stay in content/raw as the archive; they are simply no longer
+ * published, so the manifest never offers a blurry variant of a screen we now
+ * have sharp.
+ */
+const supersededRawFolders = new Set([
+  'indstrz-web',
+  'bilqalam-institute',
+  'sf-smart-fast-shopping',
+  'waferlee',
+  'uduipa-african-universities-union',
+  'kmbc-construction',
+])
+
+/**
+ * Longest edge we publish. The live captures come off a 2x viewport, so a
+ * 2880px-wide full-page grab can be 20000px tall — far more pixels than any
+ * layout can use, and a slow source for next/image to resample on request.
+ */
+const MAX_WIDTH_VIEWPORT = 2400
+const MAX_WIDTH_LONG = 1600
+
 async function collect() {
   const entries = []
   const folders = (await readdir(rawDir, { withFileTypes: true }))
@@ -61,6 +85,7 @@ async function collect() {
     .sort()
 
   for (const folder of folders) {
+    if (supersededRawFolders.has(folder)) continue
     const slug = folderToSlug[folder]
     if (!slug) {
       console.warn(`  ! no slug mapped for content/raw/${folder} — skipped`)
@@ -77,6 +102,7 @@ async function collect() {
         source: path.join(rawDir, folder, file),
         folder,
         slug,
+        origin: 'raw',
         name: base,
         key: `${slug}/${base}`,
         outPath: path.join(publicProjects, slug, `${base}.jpg`),
@@ -84,6 +110,31 @@ async function collect() {
       })
     }
   }
+
+  // Live captures. The folder name is the project slug directly.
+  const liveFolders = await readdir(liveDir, { withFileTypes: true })
+    .then((list) => list.filter((d) => d.isDirectory()).map((d) => d.name).sort())
+    .catch(() => [])
+
+  for (const slug of liveFolders) {
+    const files = (await readdir(path.join(liveDir, slug)))
+      .filter((f) => IMAGE_RE.test(f))
+      .sort()
+    for (const file of files) {
+      const base = file.replace(IMAGE_RE, '')
+      entries.push({
+        source: path.join(liveDir, slug, file),
+        folder: slug,
+        slug,
+        origin: 'live',
+        name: base,
+        key: `${slug}/${base}`,
+        outPath: path.join(publicProjects, slug, `${base}.jpg`),
+        publicSrc: `/projects/${slug}/${base}.jpg`,
+      })
+    }
+  }
+
   return entries
 }
 
@@ -100,9 +151,10 @@ const mobileFolders = new Set(['indstrz-mobile', 'medicta-mobile'])
  * The device comes from the source folder, never from pixel width: several web
  * full-page captures are narrower than a phone screenshot after compression.
  */
-function classify(width, height, folder) {
+function classify(width, height, folder, name) {
   const ratio = width / height
-  if (mobileFolders.has(folder)) return ratio >= 0.4 ? 'mobile' : 'mobile-long'
+  const isPhone = mobileFolders.has(folder) || name.startsWith('phone-')
+  if (isPhone) return ratio >= 0.4 ? 'mobile' : 'mobile-long'
   return ratio >= 1.15 ? 'browser' : 'browser-long'
 }
 
@@ -121,24 +173,31 @@ async function processImages() {
   for (const entry of entries) {
     await mkdir(path.dirname(entry.outPath), { recursive: true })
 
-    // Re-encode rather than raw-copy: strips EXIF, normalises to progressive
-    // JPEG, and keeps the original pixels (no resize — never upscale).
     const image = sharp(entry.source).rotate()
-    const meta = await image.metadata()
-    await image
-      .jpeg({ quality: 88, progressive: true, mozjpeg: true })
+    const source = await image.metadata()
+    const frame = classify(source.width, source.height, entry.folder, entry.name)
+
+    // Downscale only; the chat-compressed originals are never enlarged.
+    const cap = frame.endsWith('-long') ? MAX_WIDTH_LONG : MAX_WIDTH_VIEWPORT
+    const targetWidth = Math.min(source.width, cap)
+    const info = await image
+      .resize({ width: targetWidth, withoutEnlargement: true })
+      .jpeg({ quality: 86, progressive: true, mozjpeg: true })
       .toFile(entry.outPath)
 
     records.push({
       key: entry.key,
       src: entry.publicSrc,
-      width: meta.width,
-      height: meta.height,
-      frame: classify(meta.width, meta.height, entry.folder),
+      width: info.width,
+      height: info.height,
+      frame,
+      /** Width of the original capture — how far it can be shown before it softens. */
+      sourceWidth: source.width,
+      origin: entry.origin,
       blurDataURL: await blurDataURL(entry.source),
     })
     console.log(
-      `  ${entry.key.padEnd(28)} ${String(meta.width).padStart(4)}x${meta.height}  ${classify(meta.width, meta.height, entry.folder)}`,
+      `  ${entry.key.padEnd(26)} ${entry.origin.padEnd(4)} ${String(info.width).padStart(4)}x${String(info.height).padEnd(6)} ${frame}`,
     )
   }
 
@@ -162,11 +221,12 @@ async function processDocs() {
     }
     if (!IMAGE_RE.test(file)) continue
 
-    // The ITI certificate was scanned sideways — rotate it upright.
+    // The ITI certificate was scanned sideways: its text reads bottom-to-top,
+    // so it needs a counter-clockwise quarter turn to sit upright.
     const needsRotation = file.startsWith('iti-')
     const out = path.join(publicDocs, file.replace(IMAGE_RE, '.jpg'))
     const pipeline = sharp(path.join(srcDir, file))
-    if (needsRotation) pipeline.rotate(90)
+    if (needsRotation) pipeline.rotate(-90)
     await pipeline
       .resize({ width: 1400, withoutEnlargement: true })
       .jpeg({ quality: 86, progressive: true, mozjpeg: true })
@@ -197,6 +257,10 @@ export type GeneratedImage = {
   height: number
   /** How this capture should be framed in the UI. */
   frame: ImageFrame
+  /** Width of the original capture, before any downscale. */
+  sourceWidth: number
+  /** 'live' = captured from the production site; 'raw' = supplied screenshot. */
+  origin: 'live' | 'raw'
   blurDataURL: string
 }
 

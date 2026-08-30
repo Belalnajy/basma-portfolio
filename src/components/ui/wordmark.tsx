@@ -6,9 +6,12 @@ import { cn } from '@/lib/utils'
  */
 export function Wordmark({ className }: { className?: string }) {
   return (
+    // `dir="ltr"` keeps the trailing period attached to the name: a period is
+    // a bidi-neutral character and would otherwise flip to the left in Arabic.
     <span
+      dir="ltr"
       className={cn(
-        'font-[family-name:var(--font-display)] text-[1.35rem] leading-none font-600 tracking-[-0.04em]',
+        'inline-block font-[family-name:var(--font-display)] text-[1.35rem] leading-none tracking-[-0.04em]',
         className,
       )}
       style={{ fontWeight: 600 }}

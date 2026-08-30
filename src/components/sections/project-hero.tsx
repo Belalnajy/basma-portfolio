@@ -55,6 +55,11 @@ export function ProjectHero({
     [reduced],
   )
 
+  const heroImage = project.hero ?? project.cover
+  const heroAlt =
+    project.screens.find((screen) => screen.image === heroImage)?.alt[locale] ??
+    project.title[locale]
+
   const meta = [
     { label: t('client'), value: project.client[locale] },
     { label: t('industry'), value: project.industry[locale] },
@@ -151,11 +156,12 @@ export function ProjectHero({
 
         <div data-parallax className="mt-14 will-change-transform md:mt-20">
           <DeviceFrame
-            image={project.cover}
-            alt={project.screens[0]?.alt[locale] ?? project.title[locale]}
+            image={project.hero ?? project.cover}
+            alt={heroAlt}
             priority
             still
-            sizes="(max-width: 768px) 92vw, 70vw"
+            viewportRatio={16 / 10}
+            sizes="(max-width: 768px) 92vw, 76vw"
           />
         </div>
 
