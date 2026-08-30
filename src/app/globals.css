@@ -1,0 +1,299 @@
+@import 'tailwindcss';
+
+/* next-themes writes `class="dark"` on <html>. */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* ---------------------------------------------------------------------------
+   Design tokens
+   The portfolio shell stays neutral so the project work supplies the colour.
+   --------------------------------------------------------------------------- */
+:root {
+  /* Neutral ramp — light theme (paper) */
+  --bg: #f6f5f2;
+  --bg-subtle: #efeee9;
+  --bg-elevated: #ffffff;
+  --fg: #0b0b0c;
+  --fg-muted: #56565c;
+  --fg-subtle: #85858c;
+  --line: rgb(11 11 12 / 0.1);
+  --line-strong: rgb(11 11 12 / 0.2);
+
+  /* Brand accent */
+  --accent: #b8801f;
+  --accent-fg: #ffffff;
+  --accent-soft: rgb(184 128 31 / 0.12);
+
+  /* Active project accent — overridden per case study at runtime */
+  --project-accent: var(--accent);
+  --project-bg: var(--bg);
+  --project-fg: var(--fg);
+
+  --grain-opacity: 0.035;
+  --selection-bg: rgb(184 128 31 / 0.25);
+
+  /* Motion */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --dur-micro: 220ms;
+  --dur-reveal: 800ms;
+
+  /* Layout */
+  --page-max: 90rem; /* 1440px */
+  --gutter: 1rem;
+  --header-h: 4.5rem;
+}
+
+@media (width >= 48rem) {
+  :root {
+    --gutter: 1.5rem;
+    --header-h: 5.25rem;
+  }
+}
+
+.dark {
+  --bg: #0b0b0c;
+  --bg-subtle: #131315;
+  --bg-elevated: #17171a;
+  --fg: #f6f5f2;
+  --fg-muted: #a1a1a8;
+  --fg-subtle: #74747c;
+  --line: rgb(246 245 242 / 0.12);
+  --line-strong: rgb(246 245 242 / 0.24);
+
+  --accent: #e8b04b;
+  --accent-fg: #0b0b0c;
+  --accent-soft: rgb(232 176 75 / 0.14);
+
+  --grain-opacity: 0.055;
+  --selection-bg: rgb(232 176 75 / 0.28);
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-bg-subtle: var(--bg-subtle);
+  --color-bg-elevated: var(--bg-elevated);
+  --color-fg: var(--fg);
+  --color-fg-muted: var(--fg-muted);
+  --color-fg-subtle: var(--fg-subtle);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-accent: var(--accent);
+  --color-accent-fg: var(--accent-fg);
+  --color-accent-soft: var(--accent-soft);
+  --color-project: var(--project-accent);
+
+  --font-display: var(--font-alexandria), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-plex-arabic), ui-sans-serif, system-ui, sans-serif;
+
+  --ease-brand: cubic-bezier(0.22, 1, 0.36, 1);
+
+  --radius-card: 1.25rem;
+  --radius-pill: 999px;
+
+  /* Fluid type scale */
+  --text-display: clamp(2.75rem, 1.2rem + 7.6vw, 8rem);
+  --text-display--line-height: 0.94;
+  --text-display--letter-spacing: -0.03em;
+
+  --text-h1: clamp(2.25rem, 1.2rem + 4.6vw, 5rem);
+  --text-h1--line-height: 1.02;
+  --text-h1--letter-spacing: -0.025em;
+
+  --text-h2: clamp(1.75rem, 1.1rem + 2.6vw, 3.25rem);
+  --text-h2--line-height: 1.08;
+  --text-h2--letter-spacing: -0.02em;
+
+  --text-h3: clamp(1.25rem, 1rem + 1.1vw, 1.875rem);
+  --text-h3--line-height: 1.2;
+  --text-h3--letter-spacing: -0.015em;
+
+  --text-body-lg: clamp(1.0625rem, 1rem + 0.4vw, 1.3125rem);
+  --text-body-lg--line-height: 1.6;
+
+  --text-body: 1rem;
+  --text-body--line-height: 1.65;
+
+  --text-caption: 0.8125rem;
+  --text-caption--line-height: 1.5;
+}
+
+/* ---------------------------------------------------------------------------
+   Base
+   --------------------------------------------------------------------------- */
+@layer base {
+  *,
+  *::before,
+  *::after {
+    min-width: 0;
+  }
+
+  html {
+    -webkit-text-size-adjust: 100%;
+    scroll-behavior: auto; /* Lenis owns scrolling */
+  }
+
+  body {
+    background-color: var(--bg);
+    color: var(--fg);
+    font-family: var(--font-sans);
+    font-size: var(--text-body);
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    overflow-x: clip;
+  }
+
+  /* Arabic needs more leading and no negative tracking. */
+  [dir='rtl'] body {
+    line-height: 1.85;
+    font-size: 1.05rem;
+  }
+
+  [dir='rtl'] h1,
+  [dir='rtl'] h2,
+  [dir='rtl'] h3,
+  [dir='rtl'] .text-display,
+  [dir='rtl'] .text-h1,
+  [dir='rtl'] .text-h2,
+  [dir='rtl'] .text-h3 {
+    letter-spacing: 0;
+    line-height: 1.24;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    font-weight: 600;
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  ::selection {
+    background-color: var(--selection-bg);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+
+  /* Lenis */
+  html.lenis,
+  html.lenis body {
+    height: auto;
+  }
+  .lenis.lenis-smooth {
+    scroll-behavior: auto !important;
+  }
+  .lenis.lenis-stopped {
+    overflow: hidden;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+/* ---------------------------------------------------------------------------
+   Utilities
+   --------------------------------------------------------------------------- */
+@utility container-page {
+  width: 100%;
+  max-width: var(--page-max);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+@utility text-display {
+  font-family: var(--font-display);
+  font-size: var(--text-display);
+  line-height: 0.94;
+  letter-spacing: -0.03em;
+  font-weight: 600;
+}
+
+@utility text-h1 {
+  font-family: var(--font-display);
+  font-size: var(--text-h1);
+  line-height: 1.02;
+  letter-spacing: -0.025em;
+  font-weight: 600;
+}
+
+@utility text-h2 {
+  font-family: var(--font-display);
+  font-size: var(--text-h2);
+  line-height: 1.08;
+  letter-spacing: -0.02em;
+  font-weight: 600;
+}
+
+@utility text-h3 {
+  font-family: var(--font-display);
+  font-size: var(--text-h3);
+  line-height: 1.2;
+  letter-spacing: -0.015em;
+  font-weight: 600;
+}
+
+@utility text-body-lg {
+  font-size: var(--text-body-lg);
+  line-height: 1.6;
+}
+
+@utility text-caption {
+  font-size: var(--text-caption);
+  line-height: 1.5;
+}
+
+/* Small uppercase label — only tracked in Latin, never in Arabic. */
+@utility label-eyebrow {
+  font-size: 0.75rem;
+  line-height: 1;
+  font-weight: 500;
+  color: var(--fg-subtle);
+
+  [dir='ltr'] & {
+    text-transform: uppercase;
+    letter-spacing: 0.14em;
+  }
+
+  [dir='rtl'] & {
+    font-size: 0.8125rem;
+    letter-spacing: 0;
+  }
+}
+
+/* Masked line used by the text reveal animation. */
+@utility reveal-mask {
+  display: block;
+  overflow: hidden;
+  padding-block-end: 0.08em;
+  margin-block-end: -0.08em;
+}
+
+@utility surface-card {
+  background-color: var(--bg-subtle);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-card);
+}
+
+/* Directional icon flip for RTL. */
+@utility icon-directional {
+  [dir='rtl'] & {
+    transform: scaleX(-1);
+  }
+}
